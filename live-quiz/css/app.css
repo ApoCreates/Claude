@@ -173,10 +173,40 @@ body.host:not([data-ph="lobby"]):not([data-ph="final"]) .band { display: none; }
 .trainer p { font-size: 15px; }
 .trainer .mono { margin-top: 8px; color: var(--soft); }
 
+/* never let panels overlap: if the screen is short, the stage scrolls */
+.host #stage { overflow-y: auto; }
+.qview > * { flex-shrink: 0; }
+.after { min-height: auto; }
+.host .actions.end { position: sticky; bottom: 0; background: var(--bg); padding: 10px 0 2px; z-index: 2; }
+
 @media (max-width: 900px) {
-  .lobby, .final, .after { grid-template-columns: 1fr; }
-  .host .sep, .host .foot .grow { display: none; }
-  .host #stage { overflow: auto; }
+  html, body.host { height: auto; }
+  .host .bar { flex-wrap: wrap; gap: 8px 12px; padding: 12px 16px; }
+  .host .sep, .host .foot .grow, .host .bar .grow { display: none; }
+  .host #stage { display: block; overflow: visible; padding: 18px 16px 24px; flex: none; }
+  .lobby, .final, .after { display: flex; flex-direction: column; gap: 18px; }
+  .qview { gap: 14px; }
+  .qrow, .reveal .qrow { flex: none; gap: 16px; }
+  .qtext { font-size: 26px; } .qtext.small { font-size: 20px; }
+  .timer { width: 84px; } #tnum { font-size: 40px; }
+  .opts { grid-template-columns: 1fr; gap: 8px; }
+  .opt { min-height: 0; padding: 14px 16px; gap: 12px; }
+  .opt .shape { width: 22px; height: 22px; } .otext { font-size: 17px; }
+  .ocount { height: 36px; } .ocount b { font-size: 24px; }
+  .fact p:last-child { font-size: 20px; }
+  .tug { flex-wrap: wrap; gap: 8px; }
+  .tside { min-width: 0; flex: 1; } .tside .tname { font-size: 18px; } .tscore { font-size: 28px; }
+  .tug .tbarwrap { order: 3; flex: none; width: 100%; }
+  .actions.end { position: sticky; bottom: 0; background: var(--bg); padding: 12px 0; border-top: 1px solid var(--line); }
+  .actions.end .btn, .lobby .actions .btn.primary { flex: 1; }
+  .lobby .display { font-size: 48px; margin: 10px 0 18px; }
+  .joinrow { align-items: flex-start; } .qr { width: 132px; padding: 10px; }
+  .url { font-size: 18px; margin-bottom: 10px; } .code { font-size: 48px; }
+  .packs, .teams { grid-template-columns: 1fr; } .tcol { min-height: 0; }
+  .ready { min-height: 60vh; }
+  .final .rise { display: none; } .final .display { font-size: 48px; }
+  .fscores { flex-direction: column; }
+  .host .foot { padding: 12px 16px; }
 }
 
 /* ============ PHONE SCREEN ============ */
