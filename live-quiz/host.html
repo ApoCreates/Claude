@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15140F">
+<title>Trainer screen — The Aigency Live Rounds</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="host">
+<header class="bar">
+  <span class="brand"><img src="assets/sun.png" alt=""><span class="wm"><i>The</i> Aigency</span></span>
+  <span class="mono sep">Live rounds</span>
+  <span id="packchip" class="mono sep"></span>
+  <span class="grow"></span>
+  <span class="mono muted">Room</span><span id="codechip" class="chip code"></span>
+  <span id="conn" class="chip">Connecting</span>
+  <button id="sound" class="link mono">Sound on</button>
+  <button id="full" class="link mono">Full screen</button>
+  <button id="newgame" class="link mono">New game</button>
+</header>
+<main id="stage"></main>
+<div class="band" aria-hidden="true"><div class="bandtrack mono">HUMAN · FIRST · AI · SECOND · BUILD · CAPACITY · KEEP · CRAFT · HUMAN · FIRST · AI · SECOND · BUILD · CAPACITY · KEEP · CRAFT · HUMAN · FIRST · AI · SECOND · BUILD · CAPACITY · KEEP · CRAFT · HUMAN · FIRST · AI · SECOND · BUILD · CAPACITY · KEEP · CRAFT · </div></div>
+<footer class="foot">
+  <p class="mono">Trainer · Abdullah Abudiak, Founder &amp; CEO · UAE-certified accredited trainer</p>
+  <span class="grow"></span>
+  <p class="mono">ai-gency.ai · lab@ai-gency.ai · @theaigency.io · Abu Dhabi</p>
+</footer>
+<canvas id="fx"></canvas>
+<script src="vendor/supabase.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="js/common.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/host.js"></script>
+</body>
+</html>

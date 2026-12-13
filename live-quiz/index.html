@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4EFE5">
+<title>The Aigency — Live Rounds</title>
+<meta name="description" content="A live team quiz on AI and content creation, by The Aigency.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="play">
+<header class="bar">
+  <a class="brand" href="https://ai-gency.ai"><img src="assets/sun.png" alt=""><span class="wm"><i>The</i> Aigency</span></a>
+  <span class="grow"></span>
+  <span id="conn" class="chip">Live rounds</span>
+</header>
+<p class="stalebar mono">Reconnecting to the room…</p>
+<main id="view"></main>
+<footer class="foot">
+  <p class="mono">Trainer · Abdullah Abudiak, Founder &amp; CEO</p>
+  <p class="mono"><a href="https://ai-gency.ai">ai-gency.ai</a> · AI for the better · Abu Dhabi</p>
+  <button id="leavebtn" class="link mono">Leave this room</button>
+</footer>
+<canvas id="fx"></canvas>
+<script src="vendor/supabase.js"></script>
+<script src="js/common.js"></script>
+<script src="js/player.js"></script>
+</body>
+</html>
