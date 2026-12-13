@@ -264,7 +264,8 @@
         '<div class="actions"><button id="primary" class="btn primary">Start the round</button>' +
         '<button id="shuffle" class="btn">Shuffle teams</button>' +
         '<label class="mono sel">Timer <select id="dur">' + [10, 15, 20, 30, 45].map(function (d) { return '<option' + (d === H.dur ? ' selected' : '') + '>' + d + '</option>'; }).join('') + '</select> s</label>' +
-        '<span id="pcount" class="mono muted"></span></div></div></section>';
+        '<span id="pcount" class="mono muted"></span></div>' +
+        '<p class="hint">Trainees answer on their phones. This screen only shows the question and the result. <a id="testphone" href="' + esc(j.full) + '" target="_blank" rel="noopener">Open a test phone in a new tab</a> to try it yourself.</p></div></section>';
     },
     ready: function () {
       return '<section class="ready">' + head() + '<h1 class="display">Question <em>' + (H.qi + 1) + '</em></h1><div id="count" class="count">3</div><p class="lede">Fastest right answer scores highest.</p></section>';
@@ -273,7 +274,7 @@
       return '<section class="qview"><div class="qtop">' + head() + '<span id="acount" class="mono chip"></span></div>' +
         '<div class="qrow"><h2 class="qtext">' + esc(cur().q) + '</h2><div class="timer"><span id="tnum">' + H.dur + '</span></div></div>' +
         '<div class="tline"><i id="tbar"></i></div>' + opts(false) + tugHtml() +
-        '<div class="actions end"><button id="primary" class="btn">Close answers</button></div></section>';
+        '<div class="actions end"><span class="mono muted">Answer on your phone</span><span class="grow"></span><button id="primary" class="btn">Close answers</button></div></section>';
     },
     reveal: function () {
       var s = stats(), best = null;
@@ -331,6 +332,9 @@
     else if (t.dataset.id && H.ph === 'lobby') {
       var p = H.P[t.dataset.id]; p.t = p.t === 'a' ? 'b' : 'a'; drawTeams(); pub();
     }
+  });
+  stage.addEventListener('click', function (e) { // each test phone gets its own identity
+    var a = e.target.closest('#testphone'); if (a) a.href = joinUrl().full + '&u=t' + Date.now().toString(36);
   });
   stage.addEventListener('change', function (e) { if (e.target.id === 'dur') { H.dur = +e.target.value; pub(); } });
   document.addEventListener('keydown', function (e) {
